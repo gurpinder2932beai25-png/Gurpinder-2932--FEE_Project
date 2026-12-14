@@ -1,0 +1,15 @@
+node_modules
+dist
+coverage
+.DS_Store
+
+# secret keys: .env and any local override are NEVER committed.
+# (.env.example, .env.development and .env.production hold no secrets)
+.env
+.env.local
+.env.*.local
+
+# editor / log noise
+*.log
+.vscode/*
+!.vscode/extensions.json
