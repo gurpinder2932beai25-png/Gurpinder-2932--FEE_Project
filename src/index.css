@@ -1,12 +1,3 @@
-/* ==================================================================
-   NEBULA OS: base styles, theme variables, desktop, windows, taskbar,
-   start menu and the small built-in apps.
-   Pure Vanilla CSS (no framework). Design: premium dark desktop in deep
-   navy / indigo with violet accents, glass only on the taskbar, start menu
-   and dialogs. Every color lives in a variable so the light theme only
-   has to override the variables.
-   ================================================================== */
-
 *,
 *::before,
 *::after {
@@ -27,7 +18,7 @@ body {
   background: #070a1c;
   color: var(--window-text);
   -webkit-font-smoothing: antialiased;
-  overflow: hidden; /* the desktop never scrolls the page: no horizontal overflow */
+  overflow: hidden; 
 }
 
 button,

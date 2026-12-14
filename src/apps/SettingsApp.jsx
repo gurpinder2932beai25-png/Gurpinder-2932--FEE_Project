@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import { useState } from "react";
 import { useTheme } from "../context/ThemeContext.jsx";
 import { useToast } from "../context/ToastContext.jsx";
@@ -29,10 +30,22 @@ export default function SettingsApp() {
     setIsConfirmOpen(false);
     showToast("Activity history cleared", "success");
   };
+=======
+// the theme and wallpaper values live in App.jsx and get passed down here
+// as props, so changing them updates the whole desktop right away
+export default function SettingsApp({ theme, onThemeChange, wallpaper, onWallpaperChange }) {
+  const wallpaperOptions = [
+    { name: "Midnight", value: "#232842" },
+    { name: "Ocean", value: "#123b52" },
+    { name: "Forest", value: "#1f3a2a" },
+    { name: "Plum", value: "#3a2242" },
+  ];
+>>>>>>> Nebula-OS/main
 
   return (
     <div className="app">
       <div className="app__main scroll settings">
+<<<<<<< HEAD
         <section className="settings__section" aria-labelledby="settings-theme">
           <h3 id="settings-theme">Theme</h3>
           <p className="hint">Choose how Nebula OS looks.</p>
@@ -66,12 +79,57 @@ export default function SettingsApp() {
                 style={{ background: option.value }}
                 onClick={() => setWallpaper(option.value)}
                 aria-pressed={wallpaper === option.value}
+=======
+        <section className="settings__section">
+          <h3>Theme</h3>
+          <p className="hint">Choose how Nebula OS looks.</p>
+
+          <div className="row">
+            <label className="settings__radio">
+              <input
+                type="radio"
+                name="theme"
+                checked={theme === "light"}
+                onChange={() => onThemeChange("light")}
+              />
+              Light
+            </label>
+
+            <label className="settings__radio">
+              <input
+                type="radio"
+                name="theme"
+                checked={theme === "dark"}
+                onChange={() => onThemeChange("dark")}
+              />
+              Dark
+            </label>
+          </div>
+        </section>
+
+        <section className="settings__section">
+          <h3>Wallpaper</h3>
+          <p className="hint">Pick a background color for the desktop.</p>
+
+          <div className="settings__wallpapers">
+            {wallpaperOptions.map((option) => (
+              <button
+                key={option.value}
+                type="button"
+                className={
+                  "settings__swatch " +
+                  (wallpaper === option.value ? "settings__swatch--active" : "")
+                }
+                style={{ backgroundColor: option.value }}
+                onClick={() => onWallpaperChange(option.value)}
+>>>>>>> Nebula-OS/main
                 aria-label={"Set wallpaper to " + option.name}
               >
                 <span className="settings__swatch-label">{option.name}</span>
               </button>
             ))}
           </div>
+<<<<<<< HEAD
 
           <div className="row settings__custom">
             <label htmlFor="custom-wallpaper">Custom color</label>
@@ -104,6 +162,15 @@ export default function SettingsApp() {
           <button type="button" className="btn" onClick={() => setIsConfirmOpen(false)}>Cancel</button>
         </div>
       </Modal>
+=======
+        </section>
+
+        <section className="settings__section">
+          <h3>About</h3>
+          <p className="hint">Nebula OS — a small browser based desktop, built with React.</p>
+        </section>
+      </div>
+>>>>>>> Nebula-OS/main
     </div>
   );
 }

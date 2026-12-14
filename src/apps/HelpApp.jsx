@@ -3,6 +3,7 @@ import { useState } from "react";
 const topics = [
   {
     title: "Opening apps",
+<<<<<<< HEAD
     text: "Double-click an icon on the desktop (or press Enter on it) to open that app. You can also use the Start menu. Each app opens in its own window, and an app that is already open just comes to the front.",
   },
   {
@@ -28,15 +29,37 @@ const topics = [
   {
     title: "Shop, Movies, Register, Dashboard",
     text: "These apps open in windows too, and show up in the taskbar. Each one has its own pages and the address bar follows the window you are using. The dashboard needs a (demo) login.",
+=======
+    text: "Double-click an icon on the desktop to open that app. Each app opens in its own window.",
+  },
+  {
+    title: "Moving a window",
+    text: "Click and hold the title bar at the top of a window, then drag it wherever you want.",
+  },
+  {
+    title: "Minimizing and maximizing",
+    text: "Use the buttons in the top right corner of a window to minimize it to the taskbar or make it full screen.",
+  },
+  {
+    title: "Closing a window",
+    text: "Click the X button in the top right corner of a window to close it.",
+  },
+  {
+    title: "The taskbar",
+    text: "Minimized or open apps show up in the taskbar at the bottom of the screen. Click on one to bring it back.",
+>>>>>>> Nebula-OS/main
   },
   {
     title: "Terminal commands",
     text: "Open the Terminal app and type help to see the list of commands it understands.",
   },
+<<<<<<< HEAD
   {
     title: "Is the login secure?",
     text: "No. The accounts are a demonstration that lives in your browser's localStorage. Never use a real password in Nebula OS.",
   },
+=======
+>>>>>>> Nebula-OS/main
 ];
 
 // a simple accordion style help list, click a question to open the answer
@@ -61,13 +84,20 @@ export default function HelpApp() {
                 className="help__question"
                 onClick={() => toggleTopic(index)}
                 aria-expanded={openTopic === index}
+<<<<<<< HEAD
                 aria-controls={"help-answer-" + index}
+=======
+>>>>>>> Nebula-OS/main
               >
                 {topic.title}
               </button>
 
               {openTopic === index && (
+<<<<<<< HEAD
                 <p id={"help-answer-" + index} className="help__answer">{topic.text}</p>
+=======
+                <p className="help__answer">{topic.text}</p>
+>>>>>>> Nebula-OS/main
               )}
             </li>
           ))}

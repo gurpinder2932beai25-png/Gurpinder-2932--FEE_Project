@@ -13,11 +13,6 @@ import StartMenu from "./components/StartMenu.jsx";
 import AppWindow from "./components/AppWindow.jsx";
 import OfflineBanner from "./components/ui/OfflineBanner.jsx";
 
-// THE DESKTOP. App.jsx only puts the pieces together:
-//   useWindowManager      the list of windows + routing  (hooks/useWindowManager.js)
-//   useKeyboardShortcuts  Ctrl+Space, Alt+Tab, Escape    (hooks/useKeyboardShortcuts.js)
-//   <Desktop>             the icons          <AppWindow>  one window per open app
-//   <Taskbar>             start button, open windows, tray, clock
 export default function App() {
   const { wallpaper } = useTheme();
   const { user, logout } = useAuth();
@@ -40,9 +35,7 @@ export default function App() {
     onSwitchWindow: switchWindow,
   });
 
-  // ERROR HANDLING: error boundaries cannot catch errors from promises that nobody
-  // handled, so we listen for them here and show a polite message
-  // (the details only go to the console, never to the screen).
+
   useEffect(() => {
     const onRejection = (event) => {
       console.error("[Nebula OS] unhandled promise rejection", event.reason);
@@ -97,7 +90,6 @@ export default function App() {
         startButtonRef={startButtonRef}
       />
 
-      {/* invisible, read out by screen readers when windows open / close */}
       <div className="sr-only" role="status" aria-live="polite" aria-atomic="true">
         {announcement}
       </div>

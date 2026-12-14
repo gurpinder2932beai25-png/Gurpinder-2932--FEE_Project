@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import { memo, useCallback, useEffect, useRef, useState } from "react";
 import AppIcon from "./AppIcon.jsx";
 
@@ -7,10 +8,14 @@ const KEY_STEP = 20;
 function prefersReducedMotion() {
   return typeof window !== "undefined" && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
+=======
+import { useRef } from "react";
+>>>>>>> Nebula-OS/main
 
 // this component is just the window "frame": the title bar with
 // buttons, and a box for whatever app is rendered inside it.
 // dragging is done with plain mouse events, nothing fancy.
+<<<<<<< HEAD
 //
 // React.memo: the frame only re-renders when ITS OWN props change. Moving
 // window A no longer re-renders window B (see AppWindow in App.jsx).
@@ -59,6 +64,17 @@ function Window({ win, isFocused, onClose, onMinimize, onMaximize, onFocus, onMo
     if (e.button !== 0 || e.target.closest("button")) return; // left button on the bar, not on its buttons
     onFocus(win.id);
     if (win.isMaximized) return;
+=======
+export default function Window({ win, onClose, onMinimize, onMaximize, onFocus, onMove, children }) {
+  const dragInfo = useRef(null);
+
+  const startDrag = (e) => {
+    if (win.isMaximized) {
+      return;
+    }
+
+    onFocus(win.id);
+>>>>>>> Nebula-OS/main
 
     dragInfo.current = {
       startMouseX: e.clientX,
@@ -67,6 +83,7 @@ function Window({ win, isFocused, onClose, onMinimize, onMaximize, onFocus, onMo
       startWinY: win.y,
     };
 
+<<<<<<< HEAD
     document.addEventListener("mousemove", dragHandlers.current.move);
     document.addEventListener("mouseup", dragHandlers.current.up);
   };
@@ -143,13 +160,75 @@ function Window({ win, isFocused, onClose, onMinimize, onMaximize, onFocus, onMo
 
         <div className="window__buttons">
           <button type="button" className="window__button" aria-label={"Minimize " + win.title} title="Minimize" onClick={() => onMinimize(win.id)}>
+=======
+    document.addEventListener("mousemove", handleDragging);
+    document.addEventListener("mouseup", stopDrag);
+  };
+
+  const handleDragging = (e) => {
+    if (!dragInfo.current) {
+      return;
+    }
+
+    const deltaX = e.clientX - dragInfo.current.startMouseX;
+    const deltaY = e.clientY - dragInfo.current.startMouseY;
+
+    const newX = dragInfo.current.startWinX + deltaX;
+    const newY = Math.max(0, dragInfo.current.startWinY + deltaY);
+
+    onMove(win.id, newX, newY);
+  };
+
+  const stopDrag = () => {
+    dragInfo.current = null;
+    document.removeEventListener("mousemove", handleDragging);
+    document.removeEventListener("mouseup", stopDrag);
+  };
+
+  if (win.isMinimized) {
+    return null;
+  }
+
+  const windowStyle = win.isMaximized
+    ? { top: 0, left: 0, width: "100%", height: "100%", zIndex: win.zIndex }
+    : {
+        top: win.y,
+        left: win.x,
+        width: win.width,
+        height: win.height,
+        zIndex: win.zIndex,
+      };
+
+  return (
+    <div
+      className={"window " + (win.isMaximized ? "window--maximized" : "")}
+      style={windowStyle}
+      onMouseDown={() => onFocus(win.id)}
+    >
+      <div className="window__titlebar" onMouseDown={startDrag}>
+        <span className="window__title">
+          {win.icon} {win.title}
+        </span>
+
+        <div className="window__buttons">
+          <button
+            type="button"
+            className="window__button"
+            aria-label="Minimize"
+            onClick={() => onMinimize(win.id)}
+          >
+>>>>>>> Nebula-OS/main
             &#8211;
           </button>
           <button
             type="button"
             className="window__button"
+<<<<<<< HEAD
             aria-label={(win.isMaximized ? "Restore " : "Maximize ") + win.title}
             title={win.isMaximized ? "Restore" : "Maximize"}
+=======
+            aria-label={win.isMaximized ? "Restore" : "Maximize"}
+>>>>>>> Nebula-OS/main
             onClick={() => onMaximize(win.id)}
           >
             {win.isMaximized ? "❐" : "☐"}
@@ -157,9 +236,14 @@ function Window({ win, isFocused, onClose, onMinimize, onMaximize, onFocus, onMo
           <button
             type="button"
             className="window__button window__button--close"
+<<<<<<< HEAD
             aria-label={"Close " + win.title}
             title="Close"
             onClick={requestClose}
+=======
+            aria-label="Close"
+            onClick={() => onClose(win.id)}
+>>>>>>> Nebula-OS/main
           >
             &#10005;
           </button>
@@ -167,8 +251,14 @@ function Window({ win, isFocused, onClose, onMinimize, onMaximize, onFocus, onMo
       </div>
 
       <div className="window__body">{children}</div>
+<<<<<<< HEAD
     </section>
   );
 }
 
 export default memo(Window);
+=======
+    </div>
+  );
+}
+>>>>>>> Nebula-OS/main
